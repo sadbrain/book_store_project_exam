@@ -27,13 +27,13 @@ abstract class Repository implements IRepository{
             $this->get_model()
         );
     }
-    public function get_all(?string $filter = null): array{
+    public function get_all(?string $filter = null) {
         $query = $this->_model::query();
         if (!is_null($filter)) {
             $query->whereRaw($filter);
         }
 
-        return $query->get()->all();
+        return $query;
     }
 
     public function get(string $filter){
@@ -77,5 +77,17 @@ abstract class Repository implements IRepository{
             $entityInDb = $this->_model::where("id", $id)->first();
             $entityInDb->delete();
         }
+    }
+
+    public function find($entity)
+    {
+        $id = $entity["id"] ?? null;
+    
+        if (!is_null($id)) {
+            $entityInDb = $this->_model::find($id);
+            return $entityInDb;
+        }
+    
+        return null;
     }
 }
